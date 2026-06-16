@@ -1,23 +1,35 @@
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <title>Dice Roller</title>
-</head>
+  </head>
+  <body>
+    <img src="./images/dice-1.png" alt="" id="dice" height="100px" />
+    <br><br>
+    <button type="button" onclick="rollDice()">Roll The Dice</button>
 
-<script>
+    <script>
+      const diceImg = document.getElementById("dice");
 
-</script>
+      function rollDice() {
+        const min = 1;
+        const max = 7;
+        const randomNumber = Math.floor(Math.random() * (max - min)) + min;
 
-<body>
-<img src="./images/dice.png" alt="dice" id="dice" height="200px">
-<br></br>
-
-<button type="button">Roll the Dice</button>
-
-<script>
-function rollDice(){
-    console.log("Roll dice");
-}
-</script>
-</body>
+        if (randomNumber == 1) {
+          diceImg.src = "./images/dice-1.png";
+        } else if (randomNumber == 2) {
+          diceImg.src = "./images/dice-2.png";
+        } else if (randomNumber == 3) {
+          diceImg.src = "./images/dice-3.png";
+        } else if (randomNumber == 4) {
+          diceImg.src = "./images/dice-4.png";
+        } else if (randomNumber == 5) {
+          diceImg.src = "./images/dice-5.png";
+        } else {
+          diceImg.src = "./images/dice-6.png";
+        }
+      }
+    </script>
+  </body>
 </html>
